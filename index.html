@@ -4909,7 +4909,7 @@ function admLogin() {
     setTimeout(function(){
       var first = document.querySelector('.adm-panel');
       if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      document.querySelectorAll('.galeria-masonry').forEach(function(grid){ ativarDragDrop(grid); ativarEdicaoLegenda(grid); });
+      document.querySelectorAll('.galeria-masonry').forEach(function(grid){ if (typeof ativarDragDrop==='function') ativarDragDrop(grid); if (typeof ativarEdicaoLegenda==='function') ativarEdicaoLegenda(grid); });
     }, 500);
     if (typeof _cdIniciarTudoAposLogin === 'function') _cdIniciarTudoAposLogin();
   } else {
